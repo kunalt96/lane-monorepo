@@ -262,53 +262,28 @@ pnpm exec tsc -p packages/create-lane/templates/react-native/tsconfig.json --noE
 
 ## First automated release
 
-The public package manifests currently have `0.1.0` and can initially be released independently. A package does not need to wait for the others to reach the same version.
+The public package manifests already have `0.0.1`. Do not add a minor or patch changeset to release the same version: doing so would bump the packages to `0.1.0` or `0.0.2`.
 
-### Option A: Changesets first
+An initial changeset is not needed when the manifest version is already the version to publish.
 
-This is the recommended workflow, even for the initial release.
+### Option A: Publish current 0.0.1 through GitHub Actions
 
-1. Ensure the code is on `main`.
-2. Create a release changeset:
-
-   ```bash
-   pnpm changeset
-   ```
-
-3. Select all four publishable packages.
-4. Choose `minor` for `0.1.0`, or `patch` if releasing after an existing prerelease.
-5. Enter a useful summary, for example:
-
-   ```text
-   Publish the initial Lane 0.1.0 packages: tokens, React, native placeholder and create-lane CLI.
-   ```
-
-6. Commit the changeset:
+1. Ensure the repository and CI are ready.
+2. Commit and push `main`:
 
    ```bash
    git add -A
-   git commit -m "chore: prepare lane 0.1.0 release"
+   git commit -m "chore: prepare Lane 0.0.1 release"
    git push origin main
    ```
 
-7. Confirm the GitHub Actions release workflow runs.
-8. The workflow opens a pull request titled **Version packages**.
-9. Inspect that pull request.
-10. Merge it.
-11. The workflow runs again and publishes the packages selected in the changeset.
+3. Confirm the GitHub Actions release workflow runs.
+4. With no pending changeset, `changeset publish` can publish package manifests whose exact versions are not already on npm.
+5. Verify all four package versions afterward.
 
-The Version Packages pull request should update:
+Do not create an initial changeset only to reach `0.0.1`. That changeset would apply an explicit bump and select a different resulting version.
 
-- only the package manifests selected by pending changesets
-- dependent package manifests where semver rules require them
-- the generated CLI versions only when the CLI package or CLI build is part of a release
-- lockfile entries
-- internal dependency metadata
-- changelogs
-
-The private root and docs package should not be published.
-
-### Option B: Publish current 0.1.0 manually
+### Option B: Publish current 0.0.1 manually
 
 Use this only for a local first release or during emergency recovery:
 
