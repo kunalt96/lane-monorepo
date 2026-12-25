@@ -1,6 +1,6 @@
 {
   "name": "@kuntiwar/lane-native",
-  "version": "0.1.0",
+ "version": "0.0.1",
   "description": "Lane for React Native — placeholder. Ships the shared tokens, themes and theme creator today; native components are coming.",
   "license": "MIT",
   "type": "module",

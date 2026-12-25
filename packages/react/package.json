@@ -1,6 +1,6 @@
 {
   "name": "@kuntiwar/lane-react",
-  "version": "0.1.0",
+ "version": "0.0.1",
   "description": "Lane for React (web): Button, Card, Modal, Navbar, Grid, Container and Stack, with three built-in themes and a theme creator.",
   "license": "MIT",
   "type": "module",

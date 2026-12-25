@@ -1,6 +1,6 @@
 {
   "name": "@kuntiwar/lane-tokens",
-  "version": "0.1.0",
+ "version": "0.0.1",
   "description": "Design tokens, built-in themes (cobalt, ink, sand) and the theme creator for Lane.",
   "license": "MIT",
   "type": "module",
