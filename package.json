@@ -1,0 +1,31 @@
+{
+  "name": "lane",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Lane — the Growlane design system as a themeable npm library (React today, React Native next).",
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "build": "node scripts/sync-design.mjs && turbo run build",
+    "typecheck": "turbo run typecheck",
+    "install:all": "node scripts/install-all.mjs",
+    "setup": "pnpm install:all",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish",
+    "sync-design": "node scripts/sync-design.mjs",
+    "docs:dev": "pnpm --filter @kuntiwar/lane-docs dev",
+    "docs:build": "pnpm --filter @kuntiwar/lane-docs... build"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "expo": "~58.1.5",
+    "expo-status-bar": "~58.0.6",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-native": "0.88.2",
+    "turbo": "^2.11.0",
+    "typescript": "~5.9.3"
+  }
+}

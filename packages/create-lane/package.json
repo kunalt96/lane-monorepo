@@ -1,0 +1,28 @@
+{
+  "name": "@kuntiwar/create-lane",
+  "version": "0.1.0",
+  "description": "Scaffold a new project with Lane (the Growlane design system): npm create @kuntiwar/lane",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-lane": "./dist/index.js"
+  },
+  "files": ["dist", "templates", "README.md"],
+  "engines": { "node": ">=18" },
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "gen-versions": "node scripts/gen-versions.mjs",
+    "build": "node scripts/gen-versions.mjs && tsup",
+    "typecheck": "node scripts/gen-versions.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "~5.9.3"
+  },
+  "keywords": ["create", "scaffold", "design-system", "react", "react-native", "growlane", "lane"]
+}

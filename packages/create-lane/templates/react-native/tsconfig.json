@@ -1,0 +1,10 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@kuntiwar/lane-native": ["../../../native/src/index.ts"]
+    }
+  }
+}
